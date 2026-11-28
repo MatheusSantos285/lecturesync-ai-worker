@@ -1,0 +1,29 @@
+[project]
+name = "lecturesync-ai-worker"
+version = "0.1.0"
+description = "Microsserviço AI Worker do LectureSync para ingestão de transcrições longas com Macro-Chunking e Constrained Decoding via Google Gemini."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Matheus Felipe Alves Santos" }
+]
+dependencies = [
+    "fastapi>=0.115.8",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.6",
+    "pydantic-settings>=2.7.1",
+    "google-genai[aiohttp]>=1.2.0",
+    "tenacity>=9.0.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.3",
+    "httpx>=0.28.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
