@@ -1,0 +1,17 @@
+services:
+  ai-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lecturesync-ai-worker
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
